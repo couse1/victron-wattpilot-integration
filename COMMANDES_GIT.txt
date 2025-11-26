@@ -1,0 +1,226 @@
+╔═══════════════════════════════════════════════════════════════╗
+║          COMMANDES GIT - VICTRON-WATTPILOT INTEGRATION       ║
+╚═══════════════════════════════════════════════════════════════╝
+
+📦 PREMIÈRE UTILISATION (Setup initial)
+════════════════════════════════════════════════════════════════
+
+1️⃣ Créer le dépôt sur GitHub:
+   👉 https://github.com/new
+   Nom: victron-wattpilot-integration
+   ❌ Ne PAS cocher "Initialize with README"
+
+2️⃣ Initialiser Git localement:
+   
+   Option A - Script automatique (RECOMMANDÉ):
+   ─────────────────────────────────────────
+   .\git-init.ps1
+   
+   Option B - Commandes manuelles:
+   ─────────────────────────────────────────
+   git init
+   git add .
+   git commit -m "Initial commit - Victron-Wattpilot Integration v2.0"
+   git remote add origin https://github.com/VOTRE_USERNAME/victron-wattpilot-integration.git
+
+3️⃣ Pousser vers GitHub:
+   
+   Option A - Script automatique (RECOMMANDÉ):
+   ─────────────────────────────────────────
+   .\git-push.ps1
+   
+   Option B - Commandes manuelles:
+   ─────────────────────────────────────────
+   git branch -M main
+   git push -u origin main
+
+
+🔄 UTILISATION QUOTIDIENNE (Mises à jour)
+════════════════════════════════════════════════════════════════
+
+📝 Voir les modifications:
+   git status
+
+📊 Voir les différences:
+   git diff
+
+➕ Ajouter les modifications:
+   git add .                    # Tous les fichiers
+   git add fichier.py           # Un fichier spécifique
+
+💾 Créer un commit:
+   git commit -m "Description des changements"
+
+🚀 Pousser vers GitHub:
+   git push
+
+OU utiliser le script:
+   .\git-push.ps1
+
+
+📚 COMMANDES UTILES
+════════════════════════════════════════════════════════════════
+
+📋 Historique des commits:
+   git log --oneline
+
+🔍 Voir un commit spécifique:
+   git show COMMIT_HASH
+
+⏪ Annuler le dernier commit (avant push):
+   git reset HEAD~1
+
+🌿 Créer une branche:
+   git branch nom-branche
+   git checkout nom-branche
+   
+   OU en une commande:
+   git checkout -b nom-branche
+
+🔀 Fusionner une branche:
+   git checkout main
+   git merge nom-branche
+
+🏷️ Créer un tag (version):
+   git tag -a v2.0.0 -m "Version 2.0.0"
+   git push origin v2.0.0
+
+🌐 Voir les remotes:
+   git remote -v
+
+📥 Récupérer depuis GitHub:
+   git pull
+
+
+⚠️  SÉCURITÉ - FICHIERS SENSIBLES
+════════════════════════════════════════════════════════════════
+
+✅ Ces fichiers sont IGNORÉS par Git (.gitignore):
+   config/victron-config.json       ← Portal ID, tokens
+   config/wattpilot-config.json     ← Mot de passe Wattpilot
+   
+✅ Ces fichiers SERONT dans GitHub (exemples):
+   config/victron-config.json.example
+   config/wattpilot-config.json.example
+
+🔒 VÉRIFIER avant chaque push:
+   git status
+   
+   → Les fichiers *.json ne doivent PAS apparaître!
+   → Seulement les *.json.example sont OK
+
+
+🆘 DÉPANNAGE
+════════════════════════════════════════════════════════════════
+
+❌ Erreur: "remote origin already exists"
+   git remote remove origin
+   git remote add origin https://github.com/VOTRE_USERNAME/victron-wattpilot-integration.git
+
+❌ Erreur: "failed to push some refs"
+   git pull origin main --rebase
+   git push
+
+❌ Erreur: "repository not found"
+   → Vérifier que le dépôt existe sur GitHub
+   → Vérifier l'URL du remote: git remote -v
+
+❌ Erreur d'authentification
+   → Utiliser un Personal Access Token (pas le mot de passe!)
+   → Créer ici: https://github.com/settings/tokens
+   → Permissions: "repo" (full control)
+
+❌ J'ai commit un mot de passe par erreur!
+   AVANT le push:
+   git reset HEAD~1
+   git add .
+   git commit -m "Message"
+   
+   APRÈS le push:
+   → Voir: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository
+   → Ou recréer le dépôt depuis zéro
+
+
+🔗 LIENS UTILES
+════════════════════════════════════════════════════════════════
+
+📖 Documentation complète:    GITHUB_SETUP.md
+🌐 GitHub:                     https://github.com
+🔑 Tokens GitHub:              https://github.com/settings/tokens
+📚 Git documentation:          https://git-scm.com/doc
+💬 Communauté Victron:         https://community.victronenergy.com
+
+
+📋 WORKFLOW COMPLET (Exemple)
+════════════════════════════════════════════════════════════════
+
+# 1. Créer le dépôt sur GitHub
+https://github.com/new
+
+# 2. Initialiser (une seule fois)
+.\git-init.ps1
+
+# 3. Pousser vers GitHub (première fois)
+.\git-push.ps1
+
+# 4. Faire des modifications
+# ... éditer des fichiers ...
+
+# 5. Voir ce qui a changé
+git status
+git diff
+
+# 6. Commiter et pousser
+git add .
+git commit -m "Amélioration: nouvelle fonctionnalité XYZ"
+git push
+
+# OU utiliser le script:
+.\git-push.ps1
+
+
+✨ BONNES PRATIQUES
+════════════════════════════════════════════════════════════════
+
+✅ Commiter souvent (petits commits)
+✅ Messages de commit descriptifs
+✅ Tester avant de commiter
+✅ Ne JAMAIS commiter de mots de passe
+✅ Créer des branches pour les grosses modifs
+✅ Créer des tags pour les versions stables
+✅ Pousser régulièrement vers GitHub (backup!)
+
+
+🎉 APRÈS LA PUBLICATION
+════════════════════════════════════════════════════════════════
+
+1️⃣ Ajouter une description sur GitHub:
+   → Settings > Description
+   → "Intégration intelligente Victron MultiPlus II + Fronius Wattpilot"
+
+2️⃣ Ajouter des topics:
+   → Settings > Topics
+   → victron, node-red, wattpilot, fronius, home-automation
+
+3️⃣ Activer GitHub Pages (optionnel):
+   → Settings > Pages
+   → Pour héberger la documentation
+
+4️⃣ Partager sur la communauté:
+   → Victron Community
+   → Reddit r/VictronEnergy
+   → Node-RED flows
+
+5️⃣ Créer une release v2.0.0:
+   git tag -a v2.0.0 -m "Release v2.0.0 - Nodes Victron natifs"
+   git push origin v2.0.0
+   → Puis créer la release sur GitHub
+
+
+═══════════════════════════════════════════════════════════════
+
+📧 Questions? Voir GITHUB_SETUP.md pour plus de détails!
+
+🚀 Bon développement!
+
+═══════════════════════════════════════════════════════════════

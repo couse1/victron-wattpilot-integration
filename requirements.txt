@@ -1,0 +1,14 @@
+# Dépendances Python pour l'intégration Victron-Wattpilot
+# Installer avec: pip install -r requirements.txt
+
+# MQTT pour Victron
+paho-mqtt==1.6.1
+
+# WebSocket pour Wattpilot
+websockets==11.0.3
+
+# HTTP requests
+requests==2.31.0
+
+# Utilitaires
+python-dateutil==2.8.2

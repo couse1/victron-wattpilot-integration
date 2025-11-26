@@ -1,0 +1,122 @@
+{
+  "priority_modes": {
+    "battery_first": {
+      "description": "Priorité à la batterie résidentielle",
+      "rules": [
+        {
+          "condition": "battery_soc < 80",
+          "action": "charge_battery",
+          "wattpilot_mode": "stop",
+          "notes": "Charger la batterie jusqu'à 80% avant de charger la voiture"
+        },
+        {
+          "condition": "battery_soc >= 80 AND pv_surplus > 1500",
+          "action": "charge_car",
+          "wattpilot_mode": "eco",
+          "notes": "Charger la voiture avec le surplus solaire"
+        }
+      ]
+    },
+    "car_first": {
+      "description": "Priorité à la voiture électrique",
+      "rules": [
+        {
+          "condition": "battery_soc < 20",
+          "action": "charge_battery",
+          "wattpilot_mode": "stop",
+          "notes": "Maintenir un minimum de 20% pour la batterie"
+        },
+        {
+          "condition": "battery_soc >= 20 AND car_connected",
+          "action": "charge_car",
+          "wattpilot_mode": "fast",
+          "notes": "Charger la voiture en priorité"
+        }
+      ]
+    },
+    "balanced": {
+      "description": "Mode équilibré intelligent",
+      "rules": [
+        {
+          "condition": "battery_soc < 30",
+          "action": "charge_battery",
+          "wattpilot_mode": "stop",
+          "wattpilot_current": 0
+        },
+        {
+          "condition": "battery_soc >= 30 AND battery_soc < 50",
+          "action": "shared",
+          "wattpilot_mode": "eco",
+          "max_car_power_w": 2000,
+          "notes": "Partage 50/50 entre batterie et voiture"
+        },
+        {
+          "condition": "battery_soc >= 50 AND battery_soc < 90",
+          "action": "charge_car",
+          "wattpilot_mode": "eco",
+          "notes": "Surplus vers la voiture"
+        },
+        {
+          "condition": "battery_soc >= 90",
+          "action": "charge_car",
+          "wattpilot_mode": "fast",
+          "notes": "Batterie pleine, charge rapide voiture"
+        }
+      ]
+    },
+    "eco_only": {
+      "description": "Charge uniquement avec le surplus solaire",
+      "rules": [
+        {
+          "condition": "pv_power > ac_consumption",
+          "action": "calculate_surplus",
+          "notes": "Calculer le surplus disponible"
+        },
+        {
+          "condition": "surplus > 1500 AND battery_soc < 95",
+          "action": "charge_battery",
+          "wattpilot_mode": "stop"
+        },
+        {
+          "condition": "surplus > 1500 AND battery_soc >= 95",
+          "action": "charge_car",
+          "wattpilot_mode": "eco",
+          "wattpilot_current": "auto"
+        }
+      ]
+    },
+    "time_based": {
+      "description": "Gestion basée sur les horaires",
+      "rules": [
+        {
+          "condition": "time >= 22:00 OR time < 06:00",
+          "action": "charge_car",
+          "wattpilot_mode": "scheduled",
+          "max_current_a": 16,
+          "notes": "Heures creuses - charge voiture"
+        },
+        {
+          "condition": "time >= 10:00 AND time < 16:00",
+          "action": "eco_mode",
+          "wattpilot_mode": "eco",
+          "notes": "Heures ensoleillées - mode eco"
+        },
+        {
+          "condition": "default",
+          "action": "battery_first",
+          "notes": "Autres horaires - priorité batterie"
+        }
+      ]
+    }
+  },
+  "settings": {
+    "update_interval_seconds": 10,
+    "hysteresis": {
+      "soc_percentage": 2,
+      "power_watts": 200
+    },
+    "grid_setpoint_w": 0,
+    "allow_grid_charging_car": false,
+    "allow_battery_discharge_for_car": false
+  }
+}

@@ -1,0 +1,72 @@
+# Victron-Wattpilot Integration - .gitignore
+
+# ===== Fichiers de configuration sensibles =====
+# NE PAS COMMIT les mots de passe et IDs!
+config/victron-config.json
+config/wattpilot-config.json
+# Conserver le template
+!config/*.json.example
+
+# ===== Logs =====
+logs/
+*.log
+*.log.*
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+venv/
+ENV/
+env/
+
+# ===== Node-RED =====
+node-red/.config.*.json
+node-red/.sessions.json
+node-red/node_modules/
+node-red/flows_*_cred.json
+node-red/.flows*.backup
+
+# ===== IDE =====
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ===== Système =====
+*.bak
+*.tmp
+*.temp
+
+# ===== Documentation temporaire =====
+drafts/
+notes.txt
+TODO.txt
+
+# ===== Données sensibles =====
+# Tokens, API keys, etc.
+secrets/
+*.key
+*.pem
+*.crt

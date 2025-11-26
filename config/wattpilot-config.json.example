@@ -1,0 +1,47 @@
+{
+  "wattpilot": {
+    "ip_address": "192.168.1.XXX",
+    "password": "VOTRE_MOT_DE_PASSE_WATTPILOT",
+    "serial": "VOTRE_NUMERO_SERIE",
+    "websocket_url": "ws://192.168.1.XXX/ws",
+    "comment": "Trouvez l'IP dans l'app Fronius Wattpilot > Paramètres > Réseau"
+  },
+  "charging": {
+    "max_power_w": 7400,
+    "min_power_w": 1380,
+    "phases": 1,
+    "max_current_a": 32,
+    "min_current_a": 6,
+    "comment": "7400W = 32A monophasé à 230V"
+  },
+  "modes": {
+    "eco": {
+      "enabled": true,
+      "min_surplus_w": 1500,
+      "hysteresis_w": 200
+    },
+    "fast": {
+      "enabled": true,
+      "max_current_a": 32
+    },
+    "scheduled": {
+      "enabled": true,
+      "schedules": [
+        {
+          "name": "Nuit (heures creuses)",
+          "start": "22:00",
+          "end": "06:00",
+          "max_current_a": 16,
+          "use_grid": true
+        },
+        {
+          "name": "Journée (solaire)",
+          "start": "10:00",
+          "end": "16:00",
+          "mode": "eco",
+          "use_grid": false
+        }
+      ]
+    }
+  }
+}

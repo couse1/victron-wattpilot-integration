@@ -1,0 +1,34 @@
+{
+  "vrm": {
+    "portal_id": "VOTRE_VRM_PORTAL_ID",
+    "api_token": "VOTRE_VRM_API_TOKEN",
+    "installation_id": "VOTRE_INSTALLATION_ID",
+    "comment": "Trouvez votre Portal ID sur https://vrm.victronenergy.com"
+  },
+  "mqtt": {
+    "broker": "venus.local",
+    "port": 1883,
+    "keepalive": 60,
+    "topics": {
+      "battery_soc": "N/VOTRE_PORTAL_ID/battery/512/Soc",
+      "battery_power": "N/VOTRE_PORTAL_ID/battery/512/Dc/0/Power",
+      "battery_voltage": "N/VOTRE_PORTAL_ID/battery/512/Dc/0/Voltage",
+      "battery_current": "N/VOTRE_PORTAL_ID/battery/512/Dc/0/Current",
+      "grid_power": "N/VOTRE_PORTAL_ID/system/0/Ac/Grid/L1/Power",
+      "pv_power": "N/VOTRE_PORTAL_ID/solarcharger/258/Pv/0/P",
+      "ac_consumption": "N/VOTRE_PORTAL_ID/system/0/Ac/Consumption/L1/Power"
+    }
+  },
+  "battery": {
+    "type": "Dyness",
+    "capacity_kwh": 10,
+    "min_soc": 20,
+    "max_soc": 100,
+    "target_soc": 80,
+    "critical_soc": 15
+  },
+  "multiplus": {
+    "max_charge_power": 3000,
+    "max_discharge_power": 3000
+  }
+}
